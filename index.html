@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N Collective archive</title>
+<meta name="claude:search" content="A public archive of the N Collective, an international network of improvising musicians and composers active 2001–2009. Browse concerts, groups, people and releases year by year, read each entry's sources, and send a comment, a correction or media for any entry. Bold red title band with a year-by-year bar chart, then searchable lists.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121110);--ink:light-dark(#141210,#f1ede8);--mute:light-dark(#5d5853,#aaa39b);--line:light-dark(#e4e0dc,#2c2926);--red:#ff3d1f;--red2:light-dark(#d62a0f,#ff6a50);--soft:light-dark(#fff1ee,#2a1712);--blue:light-dark(#1b3fe0,#8ea2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+a{color:var(--blue)}button,input,select{font:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--red);color:#140a06}
+#top a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-weight:600}
+nav .home{font:800 22px Archivo,sans-serif;text-decoration:none;margin-right:auto}
+nav a{text-decoration:none;padding:10px 0}nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+#hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:end;padding-top:clamp(20px,4vw,48px)}
+#hero h1{font-size:clamp(40px,6vw,64px)}
+#hero p{max-width:34em;margin:0 0 1em}
+.big{font:800 clamp(28px,4vw,44px)/1 Archivo,sans-serif}
+.kpis{display:flex;flex-wrap:wrap;gap:8px 28px}.kpis div span{display:block;font-size:14px}
+#years{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;height:220px}
+#years button{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;font-weight:600}
+#years button:focus-visible{outline:3px solid #140a06;outline-offset:2px}
+#years .stk{display:flex;flex-direction:column-reverse;border-radius:2px;overflow:hidden}
+#years .stk i{display:block}
+#years .on{outline:3px solid #140a06;outline-offset:3px}
+.l1{background:#140a06}.l2{background:#7a1f0e}.l3{background:#ffffff99}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:10px}.legend b{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+@media(max-width:760px){#hero{grid-template-columns:1fr}#years{height:160px}}
+</style>
+<header id="top" class="band">
+<div class="wrap">
+<nav aria-label="Archive sections">
+<a class="home" href="#start">N Collective archive</a>
+<a href="#start">Events</a><a href="#groups">Groups</a><a href="#people">People</a><a href="#releases">Releases</a><a href="#help">Contribute</a>
+</nav>
+<div id="hero">
+<div>
+<h1>An international network of improvisers, 2001–2009</h1>
+<p>N started in Amsterdam and spread to Oslo, Berlin, Stavanger, Geneva and the US. This archive lists every concert, tour, recording and release we can document so far. Most of the old website is lost; corrections, memories, programmes, photos and recordings are very welcome.</p>
+<div class="kpis" id="kpis"></div>
+</div>
+<div>
+<div id="years" role="group" aria-label="Events per year – choose a year to filter"></div>
+<div class="legend"><span><b class="l1"></b>N events</span><span><b class="l2"></b>N groups</span><span><b class="l3"></b>Members outside N</span></div>
+</div>
+</div>
+</div>
+</header>
+
+<style>
+main{min-height:60vh}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar input,.bar select{height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:16px}
+.bar input{flex:1 1 260px}
+.bar input:focus-visible,.bar select:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.count{color:var(--mute);font-size:14px}
+.yr{font:800 28px Archivo,sans-serif;margin:28px 0 6px;padding-top:8px;border-top:3px solid var(--ink)}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.ev:hover .t{text-decoration:underline}
+.ev .dt{color:var(--mute);font-size:14px;padding-top:2px}
+.ev .t{font-weight:600}.ev .w{color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--red2);margin-left:6px;font-weight:600;vertical-align:1px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 28px}
+.card{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.card b{display:block}.card span{color:var(--mute);font-size:14px}
+@media(max-width:520px){.ev{grid-template-columns:1fr}}
+</style>
+<main id="m" class="band"><div class="wrap"><p>Loading the archive…</p></div></main>
+
+<style>
+.ent{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:10px}
+.ent h1{font-size:clamp(30px,4vw,46px)}
+dl.f{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 16px;margin:0 0 20px}
+dl.f dt{color:var(--mute);font-size:14px;padding-top:2px}dl.f dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.chips a{border:1px solid var(--line);border-radius:20px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:15px}
+.chips a:hover{border-color:var(--red)}
+.ent h2{font-size:22px;margin-top:28px}
+.ml{list-style:none;padding:0;margin:0}.ml li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ml .s{font-size:13px;font-weight:600}
+.s.missing{color:var(--red2)}.s.archived{color:var(--blue)}.s.private,.s.external,.s.unknown{color:var(--mute)}
+.give{background:var(--soft);border-radius:8px;padding:20px;position:sticky;top:16px}
+.give h2{margin-top:0}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:6px;font-weight:600;text-decoration:none;margin-top:10px;padding:0 16px;text-align:center}
+.btn.p{background:var(--red);color:#140a06}.btn.s{border:2px solid var(--ink);color:var(--ink)}
+.btn[aria-disabled]{opacity:.5;pointer-events:none}
+.note{color:var(--mute);font-size:14px}
+.cm{border-left:3px solid var(--red);padding:4px 0 4px 14px;margin:12px 0}.cm b{font-size:14px}
+@media(max-width:860px){.ent{grid-template-columns:1fr}.give{position:static}}
+@media(max-width:520px){dl.f{grid-template-columns:1fr;gap:0}dl.f dd{margin-bottom:8px}}
+</style>
+
+<style>
+footer{border-top:3px solid var(--ink);font-size:14px;color:var(--mute)}
+footer p{max-width:70ch}
+</style>
+<footer class="band"><div class="wrap">
+<p>The N Collective archive is compiled from the surviving n-collective.com and n-event.net pages (via the Internet Archive), members' personal archives, label catalogues and press. Each entry shows how well it is documented: <b>confirmed</b> (two or more sources), <b>one source</b>, or <b>unconfirmed</b>. Contributions are read and approved before they appear; e-mail addresses are never published.</p>
+<p id="built"></p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const YRS=['2001','2002','2003','2004','2005','2006','2007','2008','2009'];
+const LAY={'N core':'N event','N group':'N group','Member outside N':'Outside N'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let D,E={},G={},P={},R={},M={},filt={q:'',y:'',l:'',g:''};
+
+const fd=(d,d2)=>{if(!d)return '';const[y,m,dd]=d.split('-');let s=`${+dd} ${MON[m-1]} ${y}`;
+  if(d2&&d2!==d){const[y2,m2,d22]=d2.split('-');s=(y2===y&&m2===m?`${+dd}–${+d22} ${MON[m-1]} ${y}`:`${s} – ${+d22} ${MON[m2-1]} ${y2}`)}return s};
+const place=e=>[e.venue,e.city,e.country].filter(Boolean).join(', ');
+const lk=(id,txt)=>`<a href="#${id.toLowerCase()}">${esc(txt)}</a>`;
+
+function form(kind,id,title){
+  const c=D.cfg;
+  if(!c.formUrl)return null;
+  const p=new URLSearchParams({usp:'pp_url'});
+  if(c.fieldEntry)p.set(c.fieldEntry,`${id} – ${title}`);
+  if(c.fieldKind)p.set(c.fieldKind,kind);
+  return c.formUrl+'?'+p.toString();
+}
+function give(id,title,missing){
+  const a=form('Comment or correction',id,title),b=form('Media (photo, recording, programme, poster)',id,title);
+  const btn=(h,cls,t)=>h?`<a class="btn ${cls}" href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`:`<a class="btn ${cls}" aria-disabled="true">${t}</a>`;
+  return `<aside class="give"><h2>Were you there?</h2>
+  <p>Add a memory, fix a date or line-up, or send photos, recordings, programmes or posters for this entry.${missing?` <b>${missing} file${missing>1?'s':''} from this entry ${missing>1?'are':'is'} missing.</b>`:''}</p>
+  ${btn(a,'p','Comment or correct')}${btn(b,'s','Upload media')}
+  <p class="note">${D.cfg.formUrl?(D.cfg.fieldEntry?'Opens a form with this entry filled in.':`Opens the form – write <b>${esc(id)}</b> in the Entry field.`)+' You give your name and e-mail; nothing is published until it has been checked.':'The contribution form opens soon.'}${D.cfg.contactEmail?` Or write to ${esc(D.cfg.contactEmail)}, quoting ${esc(id)}.`:''}</p></aside>`;
+}
+function comments(id){
+  const c=D.comments.filter(x=>x.id===id);
+  return c.length?`<h2>From the network</h2>`+c.map(x=>`<div class="cm"><p>${esc(x.text)}</p><b>${esc(x.name)}</b> <span class="note">${esc(x.date)}</span></div>`).join(''):'';
+}
+const MS={missing:'Lost – do you have it?',archived:'Archived',private:'In a member’s archive',external:'Hosted elsewhere',unknown:'Status unknown'};
+function mediaList(ids){
+  if(!ids.length)return '';
+  return `<h2>Media</h2><ul class="ml">`+ids.map(i=>M[i]).filter(Boolean).map(m=>`<li><span class="s ${m.state}">${MS[m.state]}</span> · ${esc(m.type)}<br>${esc(m.file)}${m.size?` <span class="note">(${esc(m.size)})</span>`:''}</li>`).join('')+`</ul>`;
+}
+function pressList(id){
+  const p=D.press.filter(x=>x.links.includes(id));
+  return p.length?`<h2>Press</h2><ul class="ml">`+p.map(x=>`<li>${url(x.url)?`<a href="${url(x.url)}" target="_blank" rel="noopener">${esc(x.head||x.pub)}</a>`:esc(x.head||x.pub)}<br><span class="note">${esc([x.pub,x.date,x.type].filter(Boolean).join(' · '))}</span></li>`).join('')+`</ul>`:'';
+}
+const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
+
+function evRow(e){
+  return `<a class="ev" href="#${e.id.toLowerCase()}"><span class="dt">${esc(e.d?fd(e.d,e.d2):e.y)}</span><span><span class="t">${esc(e.title)}</span>${e.st==='cancelled'?'<span class="tag">cancelled</span>':''}${e.m.some(i=>M[i]?.state==='missing')?'<span class="tag">media missing</span>':''}<br><span class="w">${esc(place(e))}</span></span></a>`;
+}
+
+function start(){
+  const groupsUsed=D.groups.filter(g=>D.events.some(e=>e.g.includes(g.id)));
+  const q=filt.q.toLowerCase();
+  const hit=e=>(!filt.y||e.y===filt.y)&&(!filt.l||e.layer===filt.l)&&(!filt.g||e.g.includes(filt.g))&&
+    (!q||[e.title,e.venue,e.city,e.country,e.lineup,e.fest,e.prog,e.id,e.nno?'n event '+e.nno:''].join(' ').toLowerCase().includes(q));
+  const list=D.events.filter(hit);
+  const byY={};list.forEach(e=>(byY[e.y||'Undated']??=[]).push(e));
+  $('#m').innerHTML=`<div class="wrap"><h2 class="big">Events</h2>
+  <div class="bar"><input id="q" type="search" placeholder="Search titles, venues, cities, people" aria-label="Search events" value="${esc(filt.q)}">
+  <select id="fy" aria-label="Year"><option value="">All years</option>${YRS.map(y=>`<option${filt.y===y?' selected':''}>${y}</option>`).join('')}</select>
+  <select id="fl" aria-label="Kind"><option value="">Everything</option>${Object.entries(LAY).map(([k,v])=>`<option value="${k}"${filt.l===k?' selected':''}>${v}s</option>`).join('')}</select>
+  <select id="fg" aria-label="Group"><option value="">All groups</option>${groupsUsed.map(g=>`<option value="${g.id}"${filt.g===g.id?' selected':''}>${esc(g.name)}</option>`).join('')}</select>
+  <span class="count">${list.length} of ${D.events.length}</span></div>
+  ${Object.entries(byY).map(([y,ev])=>`<div class="yr">${esc(y)}</div>${ev.map(evRow).join('')}`).join('')||'<p>No events match. Try fewer filters.</p>'}</div>`;
+  const re=()=>{const p=$('#q').selectionStart;start();const i=$('#q');i.focus();i.setSelectionRange(p,p)};
+  $('#q').oninput=e=>{filt.q=e.target.value;re()};
+  $('#fy').onchange=e=>{filt.y=e.target.value;drawYears();start()};
+  $('#fl').onchange=e=>{filt.l=e.target.value;start()};
+  $('#fg').onchange=e=>{filt.g=e.target.value;start()};
+}
+
+function event(e){
+  const gs=e.g.map(i=>G[i]).filter(Boolean),ps=e.p.map(i=>P[i]).filter(Boolean),rs=e.rel.map(i=>R[i]).filter(Boolean);
+  const miss=e.m.filter(i=>M[i]?.state==='missing').length;
+  return `<div class="wrap ent"><div>
+  <div class="crumb"><a href="#start">Events</a> · ${esc(e.y)} · ${esc(e.id)}</div>
+  <h1>${esc(e.title)}</h1>
+  <dl class="f">${row('Date',esc(fd(e.d,e.d2)||e.y))}${row('Place',esc(place(e)))}${row('Festival / series',esc(e.fest))}${row('Kind',esc([e.type,LAY[e.layer]].filter(Boolean).join(' · ')))}${row('N Event no.',esc(e.nno))}${row('Line-up',esc(e.lineup))}${row('Programme',esc(e.prog))}${row('Premiere',esc(e.prem))}${row('Documentation',esc(e.st))}</dl>
+  ${gs.length?`<h2>Groups</h2><div class="chips">${gs.map(g=>lk(g.id,g.name)).join('')}</div>`:''}
+  ${ps.length?`<h2>People</h2><div class="chips">${ps.map(p=>lk(p.id,p.name)).join('')}</div>`:''}
+  ${e.note?`<h2>Notes</h2><p>${esc(e.note)}</p>`:''}
+  ${rs.length?`<h2>Releases</h2><ul class="ml">${rs.map(r=>`<li>${lk(r.id,r.title)} <span class="note">${esc(r.artist)} · ${esc(r.label)} ${esc(r.year)}</span></li>`).join('')}</ul>`:''}
+  ${mediaList(e.m)}${pressList(e.id)}
+  ${url(e.src)?`<h2>Source</h2><p><a href="${url(e.src)}" target="_blank" rel="noopener">Original page</a></p>`:''}
+  ${comments(e.id)}</div>${give(e.id,e.title,miss)}</div>`;
+}
+function evOf(test){return D.events.filter(test)}
+function group(g){
+  const ev=evOf(e=>e.g.includes(g.id));
+  const mem=[...new Set(ev.flatMap(e=>e.p))].map(i=>P[i]).filter(p=>p&&g.members.includes(p.name.split(' ').pop()));
+  const rel=D.releases.filter(r=>r.artist.toLowerCase().includes(g.name.toLowerCase().split(' ')[0]));
+  return `<div class="wrap ent"><div><div class="crumb"><a href="#groups">Groups</a></div><h1>${esc(g.name)}</h1>
+  <dl class="f">${row('Format',esc(g.format))}${row('Members',esc(g.members))}${row('Active',esc([g.start,g.end].filter(Boolean).join('–')))}${row('Base',esc(g.base))}</dl>
+  ${g.desc?`<p>${esc(g.desc)}</p>`:''}
+  ${mem.length?`<h2>Members in the archive</h2><div class="chips">${mem.map(p=>lk(p.id,p.name)).join('')}</div>`:''}
+  ${rel.length?`<h2>Releases</h2><ul class="ml">${rel.map(r=>`<li>${lk(r.id,r.title)} <span class="note">${esc(r.label)} ${esc(r.year)}</span></li>`).join('')}</ul>`:''}
+  <h2>${ev.length} events</h2>${ev.map(evRow).join('')}${comments(g.id)}</div>${give(g.id,g.name,0)}</div>`;
+}
+function person(p){
+  const ev=evOf(e=>e.p.includes(p.id));
+  const gs=[...new Set(ev.flatMap(e=>e.g))].map(i=>G[i]).filter(Boolean);
+  return `<div class="wrap ent"><div><div class="crumb"><a href="#people">People</a></div><h1>${esc(p.name)}</h1>
+  <dl class="f">${row('In N',esc(p.role))}${row('Instrument / role',esc(p.instr))}${row('Based in',esc(p.base))}${row('Website',url(p.web)?`<a href="${url(p.web)}" target="_blank" rel="noopener">${esc(p.web.replace(/^https?:\/\//,''))}</a>`:'')}</dl>
+  ${p.note?`<p>${esc(p.note)}</p>`:''}
+  ${gs.length?`<h2>Groups</h2><div class="chips">${gs.map(g=>lk(g.id,g.name)).join('')}</div>`:''}
+  <h2>${ev.length} events</h2>${ev.map(evRow).join('')||'<p class="note">No events linked yet.</p>'}${comments(p.id)}</div>${give(p.id,p.name,0)}</div>`;
+}
+function release(r){
+  const ev=r.ev.map(i=>E[i]).filter(Boolean);
+  return `<div class="wrap ent"><div><div class="crumb"><a href="#releases">Releases</a></div><h1>${esc(r.title)}</h1>
+  <dl class="f">${row('Artist',esc(r.artist))}${row('Year',esc(r.year))}${row('Label',esc(r.label))}${row('Cat. no.',esc(r.cat))}${row('Format',esc(r.fmt))}${row('Recorded',esc(r.rec))}${row('Documentation',esc(r.st))}</dl>
+  ${r.note?`<p>${esc(r.note)}</p>`:''}
+  ${ev.length?`<h2>Related events</h2>${ev.map(evRow).join('')}`:''}
+  ${pressList(r.id)}${url(r.url)?`<h2>Source</h2><p><a href="${url(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\//,'').slice(0,60))}</a></p>`:''}
+  ${comments(r.id)}</div>${give(r.id,r.title,0)}</div>`;
+}
+function index(kind){
+  const T={groups:['Groups',D.groups,g=>evOf(e=>e.g.includes(g.id)).length+' events'+(g.format?' · '+g.format:'')],
+    people:['People',[...D.people].sort((a,b)=>a.name.split(' ').pop().localeCompare(b.name.split(' ').pop())),p=>[p.instr,p.base].filter(Boolean).join(' · ')],
+    releases:['Releases',[...D.releases].sort((a,b)=>(a.year||'9').localeCompare(b.year||'9')),r=>[r.artist,r.label,r.year].filter(Boolean).join(' · ')]}[kind];
+  return `<div class="wrap"><h2 class="big">${T[0]}</h2><p class="count">${T[1].length} entries</p><div class="cards">${T[1].map(x=>`<a class="card" href="#${x.id.toLowerCase()}"><b>${esc(x.name||x.title)}</b><span>${esc(T[2](x))}</span></a>`).join('')}</div></div>`;
+}
+function help(){
+  const miss=D.media.filter(m=>m.state==='missing').length;
+  return `<div class="wrap ent"><div><h1>Help complete the archive</h1>
+  <p>Every entry has two buttons: <b>Comment or correct</b> and <b>Upload media</b>. They open a short form with the entry already filled in. Give your name and e-mail so we can follow up; your e-mail is never shown.</p>
+  <h2>What helps most</h2><ul class="ml"><li>Dates, venues and line-ups you remember – or know to be wrong</li><li>Programmes, posters, flyers, set lists</li><li>Recordings and videos – <b>${miss} media files</b> that were once on n-collective.com are lost</li><li>Photos, and who took them</li><li>Events that are missing altogether</li></ul>
+  <h2>What happens next</h2><p>Each contribution is read before anything changes. Approved corrections go into the archive; approved comments appear under the entry with your name.</p></div>${give('GENERAL','The archive in general',0)}</div>`;
+}
+
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)).toLowerCase()||'start';
+  document.querySelectorAll('nav a:not(.home)').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h||(h==='start'&&a.getAttribute('href')==='#start')));
+  let html;
+  if(h==='start'){start();return}
+  if(['groups','people','releases'].includes(h))html=index(h);
+  else if(h==='help')html=help();
+  else{const id=h.toUpperCase();
+    if(E[id])html=event(E[id]);else if(R[id])html=release(R[id]);
+    else if(G[h])html=group(G[h]);else if(P[h])html=person(P[h]);
+    else html=`<div class="wrap"><h2>Not found</h2><p><a href="#start">Back to all events</a></p></div>`}
+  $('#m').innerHTML=html;$('#m').scrollIntoView({block:'start'});
+}
+
+function drawYears(){
+  const max=Math.max(...YRS.map(y=>D.events.filter(e=>e.y===y).length));
+  $('#years').innerHTML=YRS.map(y=>{const ev=D.events.filter(e=>e.y===y);const c=l=>ev.filter(e=>e.layer===l).length;
+    return `<button data-y="${y}" class="${filt.y===y?'':''}" aria-pressed="${filt.y===y}" title="${ev.length} events in ${y}"><span>${ev.length}</span><span class="stk${filt.y===y?' on':''}" style="height:${ev.length/max*80}%"><i class="l1" style="flex:${c('N core')}"></i><i class="l2" style="flex:${c('N group')}"></i><i class="l3" style="flex:${c('Member outside N')}"></i></span><span>${y}</span></button>`}).join('');
+  document.querySelectorAll('#years .stk').forEach(s=>s.style.display='flex');
+  document.querySelectorAll('#years button').forEach(b=>b.onclick=()=>{filt.y=filt.y===b.dataset.y?'':b.dataset.y;drawYears();if(location.hash&&location.hash!=='#start')location.hash='start';else start();$('#m').scrollIntoView({block:'start'})});
+}
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;d.events.forEach(e=>E[e.id]=e);d.groups.forEach(g=>G[g.id]=g);d.people.forEach(p=>P[p.id]=p);d.releases.forEach(r=>R[r.id]=r);d.media.forEach(m=>M[m.id]=m);
+  const k=[[d.events.length,'events'],[d.groups.length,'groups'],[d.people.length,'people'],[d.releases.length,'releases']];
+  $('#kpis').innerHTML=k.map(([n,l])=>`<div><span class="big">${n}</span><span>${l}</span></div>`).join('');
+  $('#built').textContent='Archive data updated '+d.built+'.';
+  drawYears();route();addEventListener('hashchange',route);
+}).catch(()=>{$('#m').innerHTML='<div class="wrap"><p>The archive data could not be loaded. Please reload the page.</p></div>'});
+}
+</script>
+</body>
+</html>
